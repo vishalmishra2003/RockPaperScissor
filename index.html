@@ -1,31 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GAME</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#87dcff">
+    <title>Rock Paper Scissors | Pixel Arcade</title>
     <link rel="stylesheet" href="game.css">
+    <script defer src="art.js"></script>
+    <script defer src="game.js"></script>
 </head>
-
 <body>
-    <div class="title">
-        Rock-Paper-Scissor
+    <div class="sky" aria-hidden="true">
+        <canvas id="clouds"></canvas>
+        <canvas id="land"></canvas>
     </div>
-    <div class="container">
-        <div id="result">
-            <span id="bot">🪨</span>
-            <span>V/s</span>
-            <span id="user">✂️</span>
-        </div>
-        <button id="paper">📃</button>
-        <button id="rock">🪨</button>
-        <button id="scissor">✂️</button>
-        <button id="start">START</button>
-        <div id="winner">
-        </div>
-    </div>
-</body>
-<script src="game.js"></script>
 
+    <header>
+        <div class="brand">
+            <canvas data-icon="pad" aria-hidden="true"></canvas>
+            <span data-pixel>Pixel Arcade</span>
+        </div>
+        <div class="tools">
+            <button class="tool bevel" id="sound" aria-label="Sound" aria-pressed="true" title="Mute sound">
+                <canvas data-icon="sound" aria-hidden="true"></canvas>
+            </button>
+            <button class="tool bevel" id="reset" aria-label="Reset game" title="Reset game">
+                <canvas data-icon="reset" aria-hidden="true"></canvas>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <h1><span data-pixel="title">Rock Paper Scissors</span></h1>
+        <div class="arena">
+            <div class="scores">
+                <div class="score"><span class="badge bevel" data-pixel>You</span><span data-pixel id="youScore">0</span></div>
+                <div class="round" data-pixel id="round">Round 01</div>
+                <div class="score cpu"><span class="badge bevel" data-pixel>CPU</span><span data-pixel id="cpuScore">0</span></div>
+            </div>
+            <div id="result" aria-hidden="true">
+                <div class="player"><canvas id="user"></canvas></div>
+                <span id="vs" data-pixel="versus">VS</span>
+                <div class="player opponent"><canvas id="bot"></canvas></div>
+            </div>
+        </div>
+
+        <div class="prompt"><span id="winner" data-pixel>Choose your move</span></div>
+        <div class="controls" role="group" aria-label="Choose your move">
+            <button class="move bevel" id="rock" aria-keyshortcuts="1">
+                <kbd aria-hidden="true">1</kbd>
+                <canvas aria-hidden="true"></canvas>
+                <span data-pixel>Rock</span>
+            </button>
+            <button class="move bevel" id="paper" aria-keyshortcuts="2">
+                <kbd aria-hidden="true">2</kbd>
+                <canvas aria-hidden="true"></canvas>
+                <span data-pixel>Paper</span>
+            </button>
+            <button class="move bevel" id="scissor" aria-keyshortcuts="3">
+                <kbd aria-hidden="true">3</kbd>
+                <canvas aria-hidden="true"></canvas>
+                <span data-pixel>Scissors</span>
+            </button>
+        </div>
+        <div class="sr-only" role="status" id="status"></div>
+    </main>
+</body>
 </html>
